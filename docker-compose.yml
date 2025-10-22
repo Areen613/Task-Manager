@@ -1,0 +1,15 @@
+version: "3.9"
+services:
+  api:
+    build: ./api
+    image: areen613/task-manager-api:1.0.0
+    ports:
+      - "3000:3000"
+
+  web:
+    build: ./web
+    image: areen613/task-manager-web:1.0.0
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
